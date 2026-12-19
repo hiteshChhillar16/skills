@@ -1,0 +1,1 @@
+When citing commits, PRs, files, lines, workflow runs, Jira issues, Confluence pages, or security-scanner resources and findings I can open, link each one inline. Pin file links to a commit SHA. If a tool returns IDs but no URLs, build the link from the documented format. If the format isn't documented, say the link is untested and give the search fallback.

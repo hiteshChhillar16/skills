@@ -1,0 +1,33 @@
+{
+  "name": "hitesh-stack",
+  "version": "1.0.0",
+  "description": "Agent skills for explaining systems, teaching in phases, proving work is done, skeptical review and plain writing.",
+  "author": {
+    "name": "Hitesh Chhillar"
+  },
+  "homepage": "https://github.com/hiteshChhillar16/skills",
+  "repository": "https://github.com/hiteshChhillar16/skills",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "explain",
+    "teaching",
+    "code-review",
+    "security",
+    "writing"
+  ],
+  "skills": [
+    "./skills/bro",
+    "./skills/deslop",
+    "./skills/explain",
+    "./skills/in-your-own-words",
+    "./skills/receipts",
+    "./skills/see-it-through",
+    "./skills/setup-hitesh-stack",
+    "./skills/skeptic-reviewer",
+    "./skills/teach-in-phases",
+    "./skills/walk-me-through",
+    "./skills/worth-it",
+    "./skills/writing-style-adapter"
+  ]
+}
