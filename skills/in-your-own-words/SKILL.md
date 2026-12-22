@@ -1,6 +1,6 @@
 ---
 name: in-your-own-words
-description: "Play back my intent in your own words so I can catch missing context."
+description: "Play back my intent in your own words so I can catch missing context. Use only when I ask for in-your-own-words by name."
 disable-model-invocation: true
 ---
 

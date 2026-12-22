@@ -3,9 +3,9 @@ name: walk-me-through
 description: "Use for 'walk me through this PR', 'walk me through' a file, work item, design, article or topic, or a complete walkthrough in one response. For explicit pauses or one phase at a time, use teach-in-phases instead. Skip review-only and implementation-only requests."
 ---
 
-Give the whole walkthrough in one response. Unless the profile or the reader says otherwise, assume an experienced .NET engineer new to this technology. Use prior questions to target confusing parts, but make the explanation work from a fresh start. A walkthrough alone is read-only.
+Give the whole walkthrough in one response. Take the reader's level and known technologies from the profile or the request. With neither, assume a capable reader who is new to this technology, and define its terms at first use. Use prior questions to target confusing parts, but make the explanation work from a fresh start. A walkthrough alone is read-only.
 
-Call the Skill tool with "explain" for the reader's profile, comparison choice, proof step and setup reminder. Leave `receipts` calls and the once-per-session setup reminder to `explain`. This skill owns the structure and delivery of the walkthrough.
+Use the `explain` skill for the reader's profile, comparison choice, proof step and setup reminder. If your tool cannot load a skill by name, read `../explain/SKILL.md`. Leave `receipts` calls and the once-per-session setup reminder to `explain`. This skill owns the structure and delivery of the walkthrough.
 
 ## Investigate before writing
 
@@ -21,7 +21,7 @@ Start with the problem, who benefits, what success looks like and where this wor
 
 Use short numbered steps. Follow source order within a file and explain how files connect across a PR. Group related lines so the reader can follow along without a heading for every assignment. Distinguish reading order from actual execution order.
 
-- Give the purpose first. Show the smallest relevant real fragment with a line link, then translate it into simple English pseudocode using the same names. For unfamiliar syntax, use a .NET comparison only where it helps and say where it breaks down.
+- Give the purpose first. Show the smallest relevant real fragment with a line link, then translate it into simple English pseudocode using the same names. For unfamiliar syntax, compare it with a language or technology the reader knows, only where it helps, and say where it breaks down. A comparison from the reader's familiar subjects always sits beside the real fragment, never in place of it.
 - Substitute a value. Show who supplies it, what the step produces and who consumes that result. Carry the result into the next step. At a confusing boundary, change one input and show what happens automatically, what stays unchanged and which action is still needed.
 - For an article, design or ticket, use the actual passage, decision or acceptance criterion instead of code. Translate it into a concrete consequence for the same case. Identify what evidence would confirm or contradict it.
 
