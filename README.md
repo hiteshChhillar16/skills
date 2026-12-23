@@ -6,8 +6,6 @@ Read it from the bottom up. Apart from Build, each step is a question to answer 
 
 <img src="assets/hitesh-stack.svg" width="100%" alt="The Hitesh Stack drawn as a stack of six pancakes, from bottom to top. Ask: Did it get what I meant? (in-your-own-words). Understand: Could I question this? (explain, teach-in-phases, walk-me-through, bro). Build: Your agent does this part. (no skill here). Prove: Is it really done? (receipts). Review: What will my team find? (skeptic-reviewer). Write: Would I say it like this? (writing-style-adapter, deslop). Change one and everything on top is remade.">
 
-[Addy Osmani's map](https://github.com/addyosmani/agent-skills) shows what the agent does at each step, and it gave me the idea. This one shows what you need to know.
-
 | Step | Skill | What it does |
 |---|---|---|
 | Ask | [in-your-own-words](skills/in-your-own-words/SKILL.md) | Plays your request back, with its guesses marked, so you can correct it early |
