@@ -25,7 +25,7 @@ Two skills sit outside the steps. [see-it-through](skills/see-it-through/SKILL.m
 
 ## Forced or chosen
 
-This is the idea behind `explain`. A **forced** part has no alternative: a Dockerfile has to copy the source before the line that builds it. A **chosen** part does: copying the package list first is there to keep the restore cached. Learn the forced parts. Ask what the chosen ones cost.
+This is the idea behind `explain`. **Forced** means there is no other way to do it. A Dockerfile has to copy the source before the line that builds it. **Chosen** means there was another way, so you can ask why this one was picked. Copying the package list first is a choice: it keeps the restore cached.
 
 ## Install
 
