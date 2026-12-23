@@ -16,6 +16,7 @@ Read it from the bottom up. Apart from Build, each step is a question to answer 
 | Build | None | Your agent does this part. [Addy Osmani](https://github.com/addyosmani/agent-skills) and [Matt Pocock](https://github.com/mattpocock/skills) have skills for it |
 | Prove | [receipts](skills/receipts/SKILL.md) | Finds evidence for each claim, then tries to knock it down |
 | Review | [skeptic-reviewer](skills/skeptic-reviewer/SKILL.md) | Labels every problem BLOCKER, VALID or PICKY before your team sees it |
+| | security-eye (work in progress) | Judges whether a change or system is safe. Not published yet |
 | Write | [writing-style-adapter](skills/writing-style-adapter/SKILL.md) | Drafts in your voice from a writing sample |
 | | [deslop](skills/deslop/SKILL.md) | Removes the signs of AI writing from text and code |
 
@@ -95,7 +96,7 @@ You can also override it for one conversation by asking, for example "explain th
 A few skills name skills that live elsewhere. Each one carries on without them:
 
 - `worth-it` interviews the owner through a `grilling` skill. [Matt Pocock's `grilling`](https://github.com/mattpocock/skills) fits.
-- `worth-it` and `see-it-through` can hand security judgments to a `security-eye` skill, which is not published yet.
+- `worth-it` and `see-it-through` can hand security judgments to the `security-eye` skill. Without it, they still work.
 
 `in-your-own-words`, `worth-it` and `setup-hitesh-stack` are meant to run only when you ask for them by name. Claude Code reads that from `SKILL.md` and Codex from `agents/openai.yaml`. A tool that supports neither may start one by itself.
 
