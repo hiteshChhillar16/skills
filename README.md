@@ -1,12 +1,35 @@
 # Hitesh Stack
 
-Agent skills I use every day as a security and platform engineer: explaining systems, teaching them in phases, proving work is really done, reviewing before I share, and writing like a person instead of a chatbot.
+AI can explain any file to you, and you can still be unable to question it. It can also tell you the work is done when it isn't. These skills are for the person who has to answer for the result.
 
-The skills are small and work together. `explain` holds the explanation method, and the teaching and review skills call it. `receipts` checks claims, and the reviewing skills call it. `deslop` cleans prose, and the writing skills call it. Install them as a set.
+Read it from the bottom up. Apart from Build, each step is a question to answer before you move on:
+
+<img src="assets/hitesh-stack.svg" width="100%" alt="The Hitesh Stack drawn as a stack of six pancakes, from bottom to top. Ask: Did it get what I meant? (in-your-own-words). Understand: Could I question this? (explain, teach-in-phases, walk-me-through, bro). Build: Your agent does this part. (no skill here). Prove: Is it really done? (receipts). Review: What will my team find? (skeptic-reviewer). Write: Would I say it like this? (writing-style-adapter, deslop). Change one and everything on top is remade.">
+
+[Addy Osmani's map](https://github.com/addyosmani/agent-skills) shows what the agent does at each step, and it gave me the idea. This one shows what you need to know.
+
+| Step | Skill | What it does |
+|---|---|---|
+| Ask | [in-your-own-words](skills/in-your-own-words/SKILL.md) | Plays your request back, with its guesses marked, so you can correct it early |
+| Understand | [explain](skills/explain/SKILL.md) | Shows the real lines and sorts each part into forced or chosen |
+| | [teach-in-phases](skills/teach-in-phases/SKILL.md) | Uses the same method, one idea per turn, for a topic that is new to you |
+| | [walk-me-through](skills/walk-me-through/SKILL.md) | Covers a whole PR, file or design in one response |
+| | [bro](skills/bro/SKILL.md) | Gives you the point in about half the words |
+| Build | None | Your agent does this part. [Addy Osmani](https://github.com/addyosmani/agent-skills) and [Matt Pocock](https://github.com/mattpocock/skills) have skills for it |
+| Prove | [receipts](skills/receipts/SKILL.md) | Finds evidence for each claim, then tries to knock it down |
+| Review | [skeptic-reviewer](skills/skeptic-reviewer/SKILL.md) | Labels every problem BLOCKER, VALID or PICKY before your team sees it |
+| Write | [writing-style-adapter](skills/writing-style-adapter/SKILL.md) | Drafts in your voice from a writing sample |
+| | [deslop](skills/deslop/SKILL.md) | Removes the signs of AI writing from text and code |
+
+Two skills sit outside the steps. [see-it-through](skills/see-it-through/SKILL.md) carries one ticket from Understand to posted and stops for you between phases. [worth-it](skills/worth-it/SKILL.md) asks whether a skill, tool or product should exist at all.
+
+## Forced or chosen
+
+This is the idea behind `explain`. A **forced** part has no alternative: a Dockerfile has to copy the source before the line that builds it. A **chosen** part does: copying the package list first is there to keep the restore cached. Learn the forced parts. Ask what the chosen ones cost.
 
 ## Install
 
-A plugin updates itself. The `skills` CLI copies editable files that you update by hand. Pick one per agent; installing both gives you every skill twice.
+A plugin updates itself. The `skills` CLI copies editable files that you update by hand. Pick one per agent; installing both gives you every skill twice. The skills call each other, so install them as a set.
 
 <details>
 <summary><strong>Claude Code</strong></summary>
@@ -64,45 +87,6 @@ Change it whenever you like:
 ```
 
 You can also override it for one conversation by asking, for example "explain this with farming".
-
-## Skills
-
-### Understand
-
-| Skill | What it does | Use when |
-|---|---|---|
-| [explain](skills/explain/SKILL.md) | Judges how much of the topic you already know, then shows the real lines and why they are built that way. For a new topic it starts from a picture | "How does this work?", "why is it like this?", comparisons |
-| [teach-in-phases](skills/teach-in-phases/SKILL.md) | For a new topic, starts from a picture and teaches one idea per turn, then waits. For a topic you mostly know, gives the whole thing at once | "Teach me", "help me understand", onboarding |
-| [walk-me-through](skills/walk-me-through/SKILL.md) | A full walkthrough of a PR, file, design or article in one response, with alternatives and a recommendation | "Walk me through this PR" |
-
-### Check
-
-| Skill | What it does | Use when |
-|---|---|---|
-| [receipts](skills/receipts/SKILL.md) | Proves each claim or acceptance criterion with evidence gathered in the session, tries to knock each one down, then gives a verdict | "Is this actually done?", "prove it" |
-| [skeptic-reviewer](skills/skeptic-reviewer/SKILL.md) | Blunt review for bugs, infra and security, every comment labelled BLOCKER, VALID or PICKY | Before you share a PR, runbook, config or design |
-| [worth-it](skills/worth-it/SKILL.md) | Decides whether a skill, agent, plugin or product should exist: Keep, Shrink, Merge, Replace or Kill | `/worth-it <thing>` |
-
-### Do
-
-| Skill | What it does | Use when |
-|---|---|---|
-| [see-it-through](skills/see-it-through/SKILL.md) | Carries one work item from understanding to posted, stopping for you between phases | "See it through", "work this ticket" |
-
-### Write
-
-| Skill | What it does | Use when |
-|---|---|---|
-| [deslop](skills/deslop/SKILL.md) | Removes AI tells from code or prose with a light touch | "Deslop this" |
-| [writing-style-adapter](skills/writing-style-adapter/SKILL.md) | Drafts or rewrites text in your own voice from a writing sample | "Write this like me" |
-| [bro](skills/bro/SKILL.md) | Explains the last answer, or any question, bluntly and in about half the words | `/bro`, "hey bro, what is this?" |
-| [in-your-own-words](skills/in-your-own-words/SKILL.md) | Plays back what you asked for so you can catch missing context | `/in-your-own-words` |
-
-### Setup
-
-| Skill | What it does |
-|---|---|
-| [setup-hitesh-stack](skills/setup-hitesh-stack/SKILL.md) | Creates or edits your profile, including the subjects and technologies explanations build on, and installs the optional citation rule |
 
 ## Fill in your own organisation
 
