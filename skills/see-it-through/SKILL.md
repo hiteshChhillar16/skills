@@ -3,9 +3,9 @@ name: see-it-through
 description: "Carry one work item from understanding to posted, stopping for the user between phases. Use for a Jira ticket, task, or 'see it through'/'work this ticket'."
 ---
 
-Read the first available `profile.md` from `~/.config/hitesh-stack/`, then `~/.config/security-skills/`. If no profile exists, continue with the current request. Use the profile's role to decide how much teaching goes with the answer.
+Read `profile.md` from `~/.config/hitesh-stack/`. If no profile exists, continue with the current request. Use the profile's role to decide how much teaching goes with the answer.
 
-Call the Skill tool with "explain" before writing the answer; it owns the explanation style, and this skill owns the flow.
+Use the `explain` skill before writing the answer; it owns the explanation style, and this skill owns the flow. Wherever this skill names another one and your tool cannot load skills by name, read `../<name>/SKILL.md`.
 
 **Topic file.** Work from `<topics>/<ITEM>.md`, where `<topics>` is the topics folder in the profile (default `~/topics`) and `<ITEM>` is the Jira key or a short kebab-case slug. At the start, read it if it exists. If it is missing, create it with five sections: Goal and done-condition, Decisions, Status, Open questions, Links. At the end of each phase and at finish, update it in that format: replace Status, add Decisions with why, update Open questions and Links, add a dated Log line. Save generated files under `<topics>/<ITEM>/`.
 
@@ -40,7 +40,7 @@ Done when every claim you plan to make has a file, line, page, ticket, or log be
 
 ## 2. Work
 
-**Security branch.** On the security branch, call the Skill tool with "security-eye" before writing the outcome and ask for a **handoff**. Give it the scoped question (the one decision this item needs), the evidence and links from Understand, and the four boxes. Use its verdict, findings, and open questions in the outcome below and in [Security branch](#security-branch); `security-eye` owns the security judgment, so don't judge it again here.
+**Security branch.** On the security branch, use the `security-eye` skill before writing the outcome and ask for a **handoff**. If it is not installed, say so, answer the questions under Findings and exceptions yourself, and mark the judgment as not independently reviewed. Give it the scoped question (the one decision this item needs), the evidence and links from Understand, and the four boxes. Use its verdict, findings, and open questions in the outcome below and in [Security branch](#security-branch); `security-eye` owns the security judgment, so don't judge it again here.
 
 If research during Work turns the needed outcome into a security judgment on a plain-branch item, stop before drafting. Tell the user what changed and wait for them to confirm the scope, then take the security branch for that question alone.
 
@@ -51,7 +51,7 @@ Do the work or write the answer, in this order:
 3. **The four boxes.**
 4. **Precedent**: what the team did on similar items, by key.
 5. **Next steps**: list only actions needed for the outcome. Suggest a broader fix separately only when evidence shows it would prevent material risk or repeated work.
-6. **Draft reply** for Jira or the PR. Call the Skill tool with "writing-style-adapter" for this draft only.
+6. **Draft reply** for Jira or the PR. Use the `writing-style-adapter` skill for this draft only.
 
 **Findings and exceptions.** For a scanner finding or a scan exception or exclusion, run each finding through these questions in order, each answer citing evidence:
 
@@ -71,9 +71,9 @@ Mark every inference as "likely" or "I think", and every assumption as "I'm assu
 
 Run these in order; each step works on the output of the one before:
 
-1. **Receipts.** Call the Skill tool with "receipts" on the claims in the outcome: the verdict, each finding's outcome, and every "done", "fixed", "merged" or "deployed". Reuse evidence already marked Seen for claims that have not changed. A claim it marks unproven becomes `unverified` in the answer, or comes out.
-2. **Done-gate.** Run the `skeptic-reviewer` #10 Done-gate: proof, deploy path, placement and links, environment gotchas. Give each item its evidence or `unverified`. Any `unverified` item blocks the post until the user checks it.
-3. **Deslop.** Call the Skill tool with "deslop" in prose mode on any text going to Jira, Confluence, a PR or a commit. It runs last, so nothing edits the text after it.
+1. **Receipts.** Use the `receipts` skill on the claims in the outcome: the verdict, each finding's outcome, and every "done", "fixed", "merged" or "deployed". Reuse evidence already marked Seen for claims that have not changed. A claim it marks unproven becomes `unverified` in the answer, or comes out.
+2. **Done-gate.** Run the Done-gate section of `skeptic-reviewer`: proof, deploy path, placement and links, environment gotchas. Give each item its evidence, `unverified`, or `not applicable` with the reason. Any `unverified` item blocks the post until the user checks it.
+3. **Deslop.** Use the `deslop` skill in prose mode on any text going to Jira, Confluence, a PR or a commit. It runs last, so nothing edits the text after it.
 
 **Reopen.** If any step before `deslop` turns up a security question that would change the outcome, stop at that step. Tell the user and wait, as at any phase boundary. Then go back to Work's security branch with that question alone, even when Understand picked the plain branch. After Work, run this phase again from step 1 on the revised outcome.
 

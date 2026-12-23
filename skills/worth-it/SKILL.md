@@ -1,6 +1,6 @@
 ---
 name: worth-it
-description: "Decide whether a skill, agent, plugin, or product should exist at all: Keep, Shrink, Merge, Replace, or Kill, with the evidence behind it."
+description: "Decide whether a skill, agent, plugin, or product should exist at all: Keep, Shrink, Merge, Replace, or Kill, with the evidence behind it. Use only when the user asks for worth-it by name."
 argument-hint: "Name the skill, agent, plugin, or product to judge, with a path or link"
 disable-model-invocation: true
 ---
@@ -19,7 +19,7 @@ Assume it fails. Most new skills, agents, tools, and products add less than they
 
 ## Steps
 
-0. **Grill the owner.** Before assessing anything, call the Skill tool with "grilling" to interview the owner about intent, intended users, what success looks like, alternatives already tried, how usage is tracked, and the scope of this review. If `grilling` is not installed, say so and ask the same questions in numbered rounds. Owner answers steer where you look; they are never evidence, so every fact still needs a source in later steps.
+0. **Grill the owner.** Before assessing anything, use the `grilling` skill to interview the owner about intent, intended users, what success looks like, alternatives already tried, how usage is tracked, and the scope of this review. If `grilling` is not installed, say so and ask the same questions in numbered rounds. Owner answers steer where you look; they are never evidence, so every fact still needs a source in later steps.
    Done when: no open questions remain and the owner confirms shared understanding.
 
 1. **Pin the claim.** Write in one sentence what the thing says it does and who it is for, from its files, README, or product page. Then write the **cheapest alternative**: what someone would do today without it.
@@ -63,7 +63,7 @@ Assume it fails. Most new skills, agents, tools, and products add less than they
    - **Kill**: the value doesn't cover the cost.
    Done when: the verdict names one option, cites the steps that decided it, and states **the evidence that would change it**.
 
-8. **Devil's advocate.** Call the Skill tool with "skeptic-reviewer" on the verdict draft and the evidence behind it. Point it at the strongest case for the verdicts you did not pick and at every number and source the verdict rests on. Revise the verdict or the table for each blocker and valid concern, or say why it stands.
+8. **Devil's advocate.** Use the `skeptic-reviewer` skill, or `../skeptic-reviewer/SKILL.md` if your tool cannot load skills by name, on the verdict draft and the evidence behind it. Point it at the strongest case for the verdicts you did not pick and at every number and source the verdict rests on. Revise the verdict or the table for each blocker and valid concern, or say why it stands.
    Done when: every `skeptic-reviewer` blocker is fixed or answered, and the verdict still names the evidence that would change it.
 
 ## Output

@@ -9,7 +9,7 @@
     {
       "name": "hitesh-stack",
       "source": "./",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Agent skills for explaining systems, teaching in phases, proving work is done, skeptical review and plain writing.",
       "category": "productivity",
       "keywords": [

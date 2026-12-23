@@ -4,7 +4,7 @@ description: "Prove each acceptance criterion or claim with cited evidence and a
 argument-hint: "Ticket key, PR, or the claims to verify; add 'quick' for a light pass"
 ---
 
-Read the first available `profile.md` from `~/.config/hitesh-stack/`, then `~/.config/security-skills/`. When using any legacy file, suggest `/setup-hitesh-stack` once per session to copy it before automatic fallback ends in 3.0. If no profile exists, suggest setup once and continue. Use the profile's Jira projects and Confluence spaces to find the ticket or page behind the bar.
+Read `profile.md` from `~/.config/hitesh-stack/`. If no profile exists, suggest `/setup-hitesh-stack` once per session and continue. Use the profile's Jira projects and Confluence spaces to find the ticket or page behind the bar.
 
 Prove every claim with evidence you gather in this session, try to knock down every reason, and give the verdict last. You are working for the truth of the check, not for reaching "done": a gap reported plainly is a successful run.
 
@@ -15,7 +15,7 @@ Prove every claim with evidence you gather in this session, try to knock down ev
 
 ## 1. Turn the bar into questions
 
-Fetch the bar word for word: the ticket's acceptance criteria, or the claims the user named. When another skill hands you its claims, those are the bar. Split each criterion into atomic claims, one checkable fact each, and phrase each as an open question ("Does repo X have a Checkmarx exclusion that the scan workflow honours?").
+Fetch the bar word for word: the ticket's acceptance criteria, or the claims the user named. When another skill hands you its claims, those are the bar. Split each criterion into atomic claims, one checkable fact each, and phrase each as an open question ("Does repo X have a scanner exclusion that the scan workflow honours?").
 
 Done when every criterion maps to at least one question and the user's original wording sits beside it.
 
@@ -36,7 +36,7 @@ Done when every claim has a tag and a citation, or is marked **unproven** with t
 
 ## 3. Attack each reason
 
-Test every claim that is not Seen, and every Seen claim that rests on a single artifact, against these four checks. Any hit marks the claim **unproven**:
+Run check 1 on every claim, however many artifacts support it. Run checks 2 to 4 on every claim that is not Seen, and on every Seen claim that rests on a single artifact. Any hit marks the claim **unproven**:
 
 1. **Not observed**: the reason itself was never seen, or the artifact is from the wrong repo, branch, or date.
 2. **Doesn't tell true from false**: the reason would also hold if the claim were false (a merged PR proves the change exists, not that it takes effect).
@@ -45,11 +45,14 @@ Test every claim that is not Seen, and every Seen claim that rests on a single a
 
 Then assume the claim is false and ask what you would expect to see. Look for that. If you find it, the claim fails.
 
-Done when every claim lists the checks it passed or the one it failed.
+Done when every claim lists the checks it was given and passed, or the one it failed.
 
 ## 4. Deliver
 
-1. **Verdict** per acceptance criterion: met, partly met, or not proven.
+1. **Verdict** per acceptance criterion:
+   - **Met**: every claim under it is Seen, or is Inferred or Compared and passed all four checks.
+   - **Partly met**: some claims are proven and others are not, or a claim rests only on Told. Someone's word never makes a criterion met.
+   - **Not proven**: no claim under it is proven.
 2. **Claims table**: criterion | claim | evidence | citation | check result.
 3. **Gaps**: each unproven claim, the observation that would prove it, and who or what can supply it.
 4. **Draft proof comment** for Jira or the PR, built only from Seen rows, when the user asks for one.
