@@ -75,7 +75,7 @@ Must pass before a PR is marked ready or anything is posted to a tracker or wiki
 - **`not applicable`**: the item cannot apply here, with the reason in a few words ("no issue tracker in this repo", "docs only, nothing deploys"). This does not block. Never use it for something that applies but was hard to check.
 
 The items:
-- **Proof**: use the `receipts` skill in quick mode, or read `../receipts/SKILL.md` if your tool cannot load skills by name. Pass the change's claims about the real system (what is configured, running, enforced, or deployed, including the section 10 deploy-path and real-run claims) and the source pointers you have. Use its claims table as the evidence here. Every unproven claim it returns is `unverified`. Do not gather this evidence a second time. If `receipts` is unavailable, say so in one line and mark these claims `unverified` unless you opened the evidence yourself.
+- **Proof**: use the `receipts` skill in quick mode, or read `../receipts/SKILL.md` if your tool cannot load skills by name. Pass the change's claims about the real system (what is configured, running, enforced, or deployed, including the section 10 deploy-path and real-run claims) and the source pointers you have. Use its claims table as the evidence here. Every unproven claim it returns is `unverified`. Every disproven claim is a BLOCKER; report what contradicts it. Do not gather this evidence a second time. If `receipts` is unavailable, say so in one line and mark these claims `unverified` unless you opened the evidence yourself.
 - **Placement and links**: right repo, file or page; links pinned and working; issue keys present if the project uses a tracker.
 - **Environment gotchas**: differences in region, account, sign-in or preview access.
 

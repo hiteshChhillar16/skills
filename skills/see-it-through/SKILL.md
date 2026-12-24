@@ -71,7 +71,7 @@ Mark every inference as "likely" or "I think", and every assumption as "I'm assu
 
 Run these in order; each step works on the output of the one before:
 
-1. **Receipts.** Use the `receipts` skill on the claims in the outcome: the verdict, each finding's outcome, and every "done", "fixed", "merged" or "deployed". Reuse evidence already marked Seen for claims that have not changed. A claim it marks unproven becomes `unverified` in the answer, or comes out.
+1. **Receipts.** Use the `receipts` skill on the claims in the outcome: the verdict, each finding's outcome, and every "done", "fixed", "merged" or "deployed". Reuse evidence already marked Seen for claims that have not changed. A claim it marks unproven becomes `unverified` in the answer, or comes out. A claim it marks disproven comes out, and you tell the user what contradicts it.
 2. **Done-gate.** Run the Done-gate section of `skeptic-reviewer`: proof, deploy path, placement and links, environment gotchas. Give each item its evidence, `unverified`, or `not applicable` with the reason. Any `unverified` item blocks the post until the user checks it.
 3. **Deslop.** Use the `deslop` skill in prose mode on any text going to Jira, Confluence, a PR or a commit. It runs last, so nothing edits the text after it.
 
